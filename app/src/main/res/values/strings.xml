@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name">CalorieTrackerApp</string>
+    <string name="nav_open">Open Navigation</string>
+    <string name="nav_close">Close Navigation</string>
+
+
+</resources>

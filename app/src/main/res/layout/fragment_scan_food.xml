@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:padding="16dp"
+    android:background="?attr/colorSurface">
+    <!-- Camera Scan Button -->
+    <Button
+        android:id="@+id/scanCameraButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="📷 Scan Food (Camera)"
+        android:backgroundTint="?attr/colorPrimary"
+    android:textColor="?attr/colorOnPrimary"
+    android:layout_marginBottom="8dp"
+    android:padding="12dp"
+    android:elevation="4dp"
+    android:background="@drawable/button_rounded"
+    app:layout_constraintTop_toTopOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Gallery Scan Button -->
+    <Button
+        android:id="@+id/scanGalleryButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:background="@drawable/button_rounded"
+        android:backgroundTint="?attr/colorPrimary"
+    android:elevation="4dp"
+    android:padding="12dp"
+    android:text="🖼️ Scan Food (Gallery)"
+    android:textColor="?attr/colorOnPrimary"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/scanCameraButton"/>
+
+    <!-- Progress Bar (Hidden Initially) -->
+    <ProgressBar
+        android:id="@+id/progressBar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:visibility="gone"
+        android:indeterminate="true"
+        app:layout_constraintTop_toBottomOf="@id/scanGalleryButton"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginTop="16dp"/>
+
+    <!-- Food Image Preview (Hidden Initially) -->
+    <ImageView
+        android:id="@+id/foodImageView"
+        android:layout_width="250dp"
+        android:layout_height="250dp"
+        android:scaleType="centerCrop"
+        android:visibility="gone"
+        android:elevation="6dp"
+        android:background="@drawable/image_border"
+        app:layout_constraintTop_toBottomOf="@id/progressBar"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Detected Food Name & Calories -->
+    <TextView
+        android:id="@+id/foodTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center"
+        android:padding="10dp"
+        android:text=""
+        android:textColor="?attr/colorOnSurface"
+    android:textSize="18sp"
+    android:textStyle="bold"
+    app:layout_constraintEnd_toEndOf="parent"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintTop_toBottomOf="@id/foodImageView"/>
+
+    <!-- Button to Show/Hide Additional Info (Initially Hidden) -->
+    <Button
+        android:id="@+id/additionalInfoButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:text="Show More Info"
+        android:backgroundTint="?attr/colorPrimary"
+    android:textColor="?attr/colorOnSecondary"
+    android:padding="12dp"
+    android:elevation="4dp"
+    android:background="@drawable/button_rounded"
+    android:visibility="gone"
+    app:layout_constraintTop_toBottomOf="@id/foodTextView"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+
+    <!-- Additional Info TextView (Initially Hidden) -->
+    <TextView
+        android:id="@+id/additionalInfoTextView"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="Additional Information"
+        android:textSize="14sp"
+        android:textColor="?attr/colorOnSurface"
+    android:gravity="center"
+    android:padding="10dp"
+    android:visibility="gone"
+    app:layout_constraintTop_toBottomOf="@id/additionalInfoButton"
+    app:layout_constraintStart_toStartOf="parent"
+    app:layout_constraintEnd_toEndOf="parent"/>
+</androidx.constraintlayout.widget.ConstraintLayout>
